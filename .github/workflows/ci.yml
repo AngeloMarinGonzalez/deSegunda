@@ -11,6 +11,10 @@ jobs:
     name: Security & Quality Check
     runs-on: ubuntu-latest
 
+    env:
+      VITE_API_URL: ${{ secrets.VITE_API_URL }}
+      VITE_ENV: ${{ secrets.VITE_ENV }}
+
     steps:
       - name: Checkout código
         uses: actions/checkout@v4
