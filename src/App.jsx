@@ -28,9 +28,6 @@ const clp = n => `$${Number(n).toLocaleString("es-CL")}`;
 const condColor = c => ({ "Nuevo con etiqueta":"#4A6B42","Como nuevo":"#5B8A53","Buen estado":"#C4622D","Usado":"#9B8E82" }[c]||"#9B8E82");
 const initials = s => s.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
 
-function Pill({ label, color, bg }) {
-  return <span style={{ display:"inline-block", background:bg||C.light, color:color||C.dark, padding:"3px 10px", borderRadius:20, fontSize:11, fontWeight:600, letterSpacing:"0.4px" }}>{label}</span>;
-}
 
 function Avatar({ name, size=36 }) {
   return <div style={{ width:size, height:size, borderRadius:"50%", background:C.terra, color:C.white, display:"flex", alignItems:"center", justifyContent:"center", fontSize:size*.36, fontWeight:700, flexShrink:0 }}>{initials(name)}</div>;
