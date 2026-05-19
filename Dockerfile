@@ -1,0 +1,19 @@
+FROM docker.io/library/node:22-alpine AS builder
+
+WORKDIR /app
+
+COPY package*.json .npmrc ./
+
+RUN npm ci
+
+COPY . .
+
+RUN npm run build
+
+FROM docker.io/library/nginx:alpine AS production
+
+COPY --from=builder /app/dist /usr/share/nginx/html
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]
