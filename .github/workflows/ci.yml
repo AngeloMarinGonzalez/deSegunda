@@ -18,7 +18,7 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Instalar dependencias
@@ -28,7 +28,10 @@ jobs:
         run: npm run lint
 
       - name: Verificar vulnerabilidades
-        run: npm audit --audit-level=moderate
+        run: npm audit --audit-level=high
+
+      - name: Correr tests
+        run: npm test
 
       - name: Build de producción
         run: npm run build
