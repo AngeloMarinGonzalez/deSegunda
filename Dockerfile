@@ -12,6 +12,9 @@ RUN npm run build
 
 FROM docker.io/library/nginx:alpine AS production
 
+# Actualiza todos los paquetes del sistema para corregir vulnerabilidades conocidas
+RUN apk upgrade --no-cache
+
 COPY --from=builder /app/dist /usr/share/nginx/html
 
 EXPOSE 80
