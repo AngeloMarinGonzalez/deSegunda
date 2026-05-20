@@ -12,11 +12,14 @@ RUN npm run build
 
 FROM docker.io/library/nginx:alpine AS production
 
-# Actualiza todos los paquetes del sistema para corregir vulnerabilidades conocidas
 RUN apk upgrade --no-cache
 
 COPY --from=builder /app/dist /usr/share/nginx/html
 
 EXPOSE 80
+
+# Health check — verifica cada 30s que nginx responde correctamente
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+  CMD wget --quiet --tries=1 --spider http://localhost:80 || exit 1
 
 CMD ["nginx", "-g", "daemon off;"]
