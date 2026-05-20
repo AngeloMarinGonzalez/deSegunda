@@ -39,3 +39,12 @@ jobs:
 
       - name: Build de producción
         run: npm run build
+
+      - name: Notificar fallo en pipeline
+        if: failure()
+        run: |
+          echo "❌ Pipeline falló en el commit ${{ github.sha }}"
+          echo "👤 Autor: ${{ github.actor }}"
+          echo "🌿 Rama: ${{ github.ref_name }}"
+          echo "📝 Mensaje: ${{ github.event.head_commit.message }}"
+          echo "🔗 Ver detalles: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
